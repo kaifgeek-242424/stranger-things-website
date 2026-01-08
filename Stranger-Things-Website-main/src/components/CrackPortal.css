@@ -1,0 +1,28 @@
+.crack-stage {
+  height: 120vh;
+  background: black;
+}
+
+.crack-fixed {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  background: black;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* MAIN CRACK */
+.crack-core {
+  height: 85vh;
+  max-width: 90vw;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 60px red);
+  opacity: calc(0.15 + var(--p) * 0.85);
+  transform: scale(calc(0.6 + var(--p) * 0.45));
+  transition: 0.15s linear;
+}

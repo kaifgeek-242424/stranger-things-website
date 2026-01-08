@@ -1,0 +1,109 @@
+.upside-section {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0b0f1a, #000);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+  padding: 120px 20px;
+  color: white;
+}
+
+/* Fog / dark world background */
+.upside-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(80,0,0,0.35), rgba(0,0,0,0.95));
+  filter: blur(2px);
+  z-index: 0;
+}
+
+/* Title */
+.upside-title {
+  font-size: clamp(42px, 6vw, 110px);
+  letter-spacing: 6px;
+  color: #b30000;
+  text-shadow: 0 0 25px rgba(179, 0, 0, 0.9);
+  margin-bottom: 20px;
+  z-index: 1;
+  text-align: center;
+}
+
+/* Text */
+.upside-text {
+  max-width: 720px;
+  text-align: center;
+  font-size: clamp(14px, 1.3vw, 20px);
+  line-height: 1.7;
+  opacity: 0.85;
+  margin-bottom: 70px;
+  z-index: 1;
+}
+
+/* Vecna card */
+.vecna-card {
+  position: relative;
+  width: min(340px, 85vw);
+  aspect-ratio: 3/4;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 0 80px rgba(179, 0, 0, 0.55);
+  z-index: 1;
+  cursor: pointer;
+  animation: vecnaBreath 6s ease-in-out infinite;
+}
+
+@keyframes vecnaBreath {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.vecna-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.1) saturate(1.15);
+  transition: transform 0.9s ease, filter 0.9s ease;
+}
+
+/* Hover effect */
+.vecna-card:hover img {
+  transform: scale(1.12);
+  filter: brightness(0.45) blur(1.5px);
+}
+
+.vecna-hover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(179,0,0,0.35), rgba(0,0,0,0.95));
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  text-align: center;
+  padding: 20px;
+}
+
+.vecna-card:hover .vecna-hover {
+  opacity: 1;
+}
+
+/* Hover text */
+.vecna-hover h2 {
+  font-size: 34px;
+  color: #ff2a2a;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 25px rgba(255, 0, 0, 0.9);
+}
+
+.vecna-hover p {
+  font-size: 14px;
+  opacity: 0.9;
+  max-width: 260px;
+}
